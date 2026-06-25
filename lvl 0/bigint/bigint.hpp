@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <sstream>
 
 class bigint 
 {
@@ -10,6 +11,7 @@ class bigint
 		bigint();
 		bigint(unsigned int n); // takes an unsigned int
 		bigint(const bigint& source); // copy constructor is necessary
+		bigint& operator=(const bigint& other);
 
 		std::string getStr() const; // getter to get the number stored as a string
 		
@@ -28,7 +30,7 @@ class bigint
 		bigint& operator>>=(unsigned int n);
 
 		// shift with object
-		bigint operator<<(const bigint& other) const;
+		/*bigint operator<<(const bigint& other) const;
 		bigint operator>>(const bigint& other) const;
 		bigint& operator<<=(const bigint& other);
 		bigint& operator>>=(const bigint& other);
@@ -39,7 +41,7 @@ class bigint
 		bool operator<(const bigint& other) const;
 		bool operator>(const bigint& other) const;
 		bool operator<(const bigint& other) const;
-		bool operator>(const bigint& other) const;
+		bool operator>(const bigint& other) const;*/
 		
 		~bigint();
 
