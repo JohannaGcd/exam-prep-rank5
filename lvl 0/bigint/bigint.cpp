@@ -156,3 +156,70 @@ bigint bigint::operator>>(unsigned int n) const
 	}// param: erase(starting pos, ie. length - n, count to erase, ie. n, )
 	return (temp);
 }
+
+bigint& bigint::operator<<= (unsigned int n)
+{
+	(*this) = (*this) << n;
+	return (*this);
+}
+
+bigint& bigint::operator>>= (unsigned int n) 
+{
+	(*this) = (*this) >> n;
+	return (*this);
+}
+
+unsigned int stringToUINT(std::string str)
+{
+	std::stringstream ss(str); // create a string stream
+	unsigned int res; // initiate an unsigned int res
+	ss >> res; // feed stream to res
+	return (res);
+}
+
+bigint bigint::operator<< (const bigint& other) const
+{
+	bigint temp;
+	temp = (*this) << stringToUINT(other.str);
+	return (temp);
+}
+
+bigint bigint::operator>>(const bigint& other) const
+{
+	bigint temp;
+	temp = (*this) >> stringToUINT(other.str);
+	return (temp);
+}
+
+bigint& bigint::operator<<=(const bigint& other)
+{
+	(*this) = (*this) << stringToUINT(other.str);
+	return (*this);
+}
+
+bigint& bigint::operator>>=(const bigint& other)
+{
+	(*this) = (*this) >> stringToUINT(other.str);
+	return (*this);
+}
+
+bool bigint::operator==(const bigint& other) const
+{
+	return ((this->str) == (other.str));
+}
+
+bool bigint::operator!=(const bigint& other) const
+{
+	return (!((*this) == (other)));
+}
+
+bool bigint::operator<(const bigint& other) const
+{
+	std::string str1 = this->str;
+	std::string str2 = other.str;
+	size_t len1 = str1.len;
+	
+}
+bool bigint::operator>(const bigint& other) const;
+bool bigint::operator<(const bigint& other) const;
+bool bigint::operator>(const bigint& other) const*/
