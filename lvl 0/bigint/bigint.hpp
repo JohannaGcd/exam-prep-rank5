@@ -38,11 +38,11 @@ class bigint
 		// comparisons: == != >= <= > <
 		bool operator==(const bigint& other) const;
 		bool operator!=(const bigint& other) const;
-		/*bool operator<(const bigint& other) const;
-		bool operator>(const bigint& other) const;
 		bool operator<(const bigint& other) const;
 		bool operator>(const bigint& other) const;
-		*/
+		bool operator<=(const bigint& other) const;
+		bool operator>=(const bigint& other) const;
+
 		~bigint();
 
 	private:	

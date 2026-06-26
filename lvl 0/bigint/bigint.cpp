@@ -217,9 +217,27 @@ bool bigint::operator<(const bigint& other) const
 {
 	std::string str1 = this->str;
 	std::string str2 = other.str;
-	size_t len1 = str1.len;
+	size_t len1 = str1.length();
+	size_t len2 = str2.length();
 	
+	if (len1 != len2)
+		return (len1 < len2); // check lengths, if one is smaller then str1 is smaller
+	return (str1 < str2); // if len are the same, then ascii are compared
 }
-bool bigint::operator>(const bigint& other) const;
-bool bigint::operator<(const bigint& other) const;
-bool bigint::operator>(const bigint& other) const*/
+
+bool bigint::operator>(const bigint& other) const
+{
+	if (*this != other) // check if there are not equal
+		return (!(*this < other));
+	return false; // otherwise return false
+}
+
+bool bigint::operator<=(const bigint& other) const
+{
+	return ((*this < other) || (*this == other));
+}
+
+bool bigint::operator>=(const bigint& other) const
+{
+	return (*this > other) || (*this == other);
+}
