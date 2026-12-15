@@ -44,9 +44,7 @@ static int	valid(void)
 
 	w = 0;
 	while (w < len && buf[w] != '\n')
-	{
 		w++;
-	}
 	if (w == 0 || len % (w + 1) != 0)
 		return (0);
 	stride = w + 1;
@@ -76,9 +74,7 @@ int	main(int ac, char **av)
 	if (fd < 0)
 		return (print_newline());
 	while ((n = read(fd, buf + len, sizeof(buf) - len)) > 0)
-	{
 		len += n;
-	}
 	close(fd);
 	if (len > 0 && buf[len - 1] != '\n')
 		buf[len++] = '\n';
