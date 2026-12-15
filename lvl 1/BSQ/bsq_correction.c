@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int		rows, cols;
-char	empty, obstacle, full;
+int rows, cols;
+char empty, obstacle, full;
 char	**map;
 
 int	min(int a, int b)
@@ -15,8 +15,8 @@ int	read_map(FILE *f)
 	size_t	size;
 	ssize_t	len;
 	char	*extra;
-	int		r, i;
 
+	int r, i;
 	if (fscanf(f, "%d %c %c %c%*c", &rows, &empty, &obstacle, &full) != 4
 		|| rows <= 0 || empty == obstacle || empty == full || obstacle == full)
 		return (0);
@@ -35,8 +35,10 @@ int	read_map(FILE *f)
 		if (len == 0 || len != cols)
 			return (0);
 		for (i = 0; i < cols; i++)
+		{
 			if (map[r][i] != empty && map[r][i] != obstacle)
 				return (0);
+		}
 	}
 	extra = NULL;
 	size = 0;
@@ -48,19 +50,21 @@ int	read_map(FILE *f)
 int	fill_square(void)
 {
 	int	*d;
-	int	x, y, s, best = 0, top = 0, left = 0;
-	int	w = cols + 1;
+	int	w;
 
+	int x, y, s, best = 0, top = 0, left = 0;
+	w = cols + 1;
 	d = calloc((rows + 1) * w, sizeof(int));
 	if (!d)
 		return (0);
 	for (y = 0; y < rows; y++)
+	{
 		for (x = 0; x < cols; x++)
 		{
 			s = 0;
 			if (map[y][x] != obstacle)
-				s = 1 + min(min(d[y * w + x + 1], d[(y + 1) * w + x]),
-						d[y * w + x]);
+				s = 1 + min(min(d[y * w + x + 1], d[(y + 1) * w + x]), d[y * w
+						+ x]);
 			d[(y + 1) * w + x + 1] = s;
 			if (s > best)
 			{
@@ -69,9 +73,14 @@ int	fill_square(void)
 				left = x - s + 1;
 			}
 		}
+	}
 	for (y = top; y < top + best; y++)
+	{
 		for (x = left; x < left + best; x++)
+		{
 			map[y][x] = full;
+		}
+	}
 	free(d);
 	return (1);
 }
@@ -93,8 +102,12 @@ void	process(FILE *f)
 	int	y;
 
 	if (read_map(f) && fill_square())
+	{
 		for (y = 0; y < rows; y++)
+		{
 			fprintf(stdout, "%s\n", map[y]);
+		}
+	}
 	else
 		fprintf(stderr, "map error\n");
 	free_map();

@@ -20,15 +20,21 @@ static char	*step(char *b)
 	if (!n)
 		return (NULL);
 	for (y = 0; y < h; y++)
+	{
 		for (x = 0; x < w; x++)
 		{
 			c = 0;
 			for (dy = -1; dy <= 1; dy++)
+			{
 				for (dx = -1; dx <= 1; dx++)
+				{
 					if (dx || dy)
 						c += cell(b, x + dx, y + dy);
+				}
+			}
 			n[y * w + x] = (c == 3 || (c == 2 && b[y * w + x]));
 		}
+	}
 	free(b);
 	return (n);
 }
@@ -64,8 +70,10 @@ int	main(int ac, char **av)
 			b[y * w + x] = 1;
 	}
 	while (it-- > 0)
+	{
 		if (!(b = step(b)))
 			return (1);
+	}
 	for (i = 0; i < h; i++)
 	{
 		for (j = 0; j < w; j++)

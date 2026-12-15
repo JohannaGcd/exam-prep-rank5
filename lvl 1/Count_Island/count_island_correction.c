@@ -74,7 +74,9 @@ int	main(int ac, char **av)
 	if (fd < 0)
 		return (print_newline());
 	while ((n = read(fd, buf + len, sizeof(buf) - len)) > 0)
+	{
 		len += n;
+	}
 	close(fd);
 	if (len > 0 && buf[len - 1] != '\n')
 		buf[len++] = '\n';
@@ -82,8 +84,10 @@ int	main(int ac, char **av)
 		return (print_newline());
 	count = 0;
 	for (i = 0; i < len; i++)
+	{
 		if (buf[i] == 'X')
 			fill(i, '0' + count++);
+	}
 	write(1, buf, len);
 	return (0);
 }
