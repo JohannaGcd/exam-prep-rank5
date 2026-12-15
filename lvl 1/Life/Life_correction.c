@@ -77,7 +77,9 @@ int	main(int ac, char **av)
 	for (i = 0; i < h; i++)
 	{
 		for (j = 0; j < w; j++)
+		{
 			putchar(b[i * w + j] ? 'O' : ' ');
+		}
 		putchar('\n');
 	}
 	free(b);

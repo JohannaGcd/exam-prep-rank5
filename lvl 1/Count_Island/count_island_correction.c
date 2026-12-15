@@ -44,7 +44,9 @@ static int	valid(void)
 
 	w = 0;
 	while (w < len && buf[w] != '\n')
+	{
 		w++;
+	}
 	if (w == 0 || len % (w + 1) != 0)
 		return (0);
 	stride = w + 1;

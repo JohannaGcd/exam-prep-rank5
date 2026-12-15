@@ -92,7 +92,9 @@ void	free_map(void)
 	if (!map)
 		return ;
 	for (r = 0; r < rows; r++)
+	{
 		free(map[r]);
+	}
 	free(map);
 	map = NULL;
 }
