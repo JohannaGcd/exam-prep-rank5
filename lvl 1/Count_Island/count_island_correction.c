@@ -2,19 +2,35 @@
 #include <unistd.h>
 
 static char	buf[1024 * 1024];
+static int	stack[1024 * 1024];
 static int	len;
 static int	stride;
+static int	top;
+
+// Labels cell i and pushes it on the stack if it is inside the grid and is land.
+static void	push(int i, char label)
+{
+	if (i >= 0 && i < len && buf[i] == 'X')
+	{
+		buf[i] = label;
+		stack[top++] = i;
+	}
+}
 
 // Replaces the island that contains cell i with label.
 static void	fill(int i, char label)
 {
-	if (i < 0 || i >= len || buf[i] != 'X')
-		return ;
-	buf[i] = label;
-	fill(i - stride, label);
-	fill(i + stride, label);
-	fill(i - 1, label);
-	fill(i + 1, label);
+	int	cur;
+
+	push(i, label);
+	while (top > 0)
+	{
+		cur = stack[--top];
+		push(cur - stride, label);
+		push(cur + stride, label);
+		push(cur - 1, label);
+		push(cur + 1, label);
+	}
 }
 
 // Prints the newline required for every error case.
