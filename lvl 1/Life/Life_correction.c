@@ -15,8 +15,8 @@ static char	*step(char *b)
 {
 	char	*n;
 
-	n = calloc(w * h, 1);
 	int x, y, dx, dy, c;
+	n = calloc(w * h, 1);
 	if (!n)
 		return (NULL);
 	for (y = 0; y < h; y++)

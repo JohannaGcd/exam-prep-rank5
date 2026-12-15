@@ -7,7 +7,6 @@ static int	len;
 static int	stride;
 static int	top;
 
-// Labels cell i and pushes it on the stack if it is inside the grid and is land.
 static void	push(int i, char label)
 {
 	if (i >= 0 && i < len && buf[i] == 'X')
@@ -17,7 +16,6 @@ static void	push(int i, char label)
 	}
 }
 
-// Replaces the island that contains cell i with label.
 static void	fill(int i, char label)
 {
 	int	cur;
@@ -33,7 +31,6 @@ static void	fill(int i, char label)
 	}
 }
 
-// Prints the newline required for every error case.
 static int	print_newline(void)
 {
 	write(1, "\n", 1);

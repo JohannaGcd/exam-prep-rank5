@@ -62,7 +62,6 @@ int	fill_square(void)
 				s = 1 + min(min(d[y * w + x + 1], d[(y + 1) * w + x]),
 						d[y * w + x]);
 			d[(y + 1) * w + x + 1] = s;
-			// Strict '>' keeps the topmost, then leftmost square.
 			if (s > best)
 			{
 				best = s;
